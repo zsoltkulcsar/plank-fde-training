@@ -1,69 +1,102 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  Activity,
+  ArrowRight,
+  Bot,
+  Check,
+  Mail,
+  Settings,
+  FileText,
+} from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+
+function Workflow() {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative mx-auto aspect-[5/4] w-full max-w-[500px] rounded-[36px] bg-[#e1f4ec] bg-[radial-gradient(#a8d7c6_1px,transparent_1px)] bg-w-[16px_16px]"
+    >
+      <svg
+        viewBox="0 0 500 400"
+        className="absolute inset-0 w-full"
+        fill="none"
+        stroke="#42967b"
+        strokeWidth="3"
+      >
+        <path d="M92 104h33q25 0 25 25v46q0 25 25 25h215M92 296h33q25 0 25-25v-46q0-25 25-25" />
+        <circle cx="150" cy="200" r="6" fill="white" />
+      </svg>
+      {[Mail, FileText, Bot, Check].map((Icon, i) => (
+        <div
+          key={i}
+          className={
+            "absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[28%] shadow-lg " +
+            [
+              "left-[18%] top-[26%] w-[18%] bg-white text-teal-800",
+              "left-[18%] top-[74%] w-[18%] bg-white text-teal-800",
+              "left-1/2 top-1/2 w-[28%] bg-teal-950 text-white ring-8 ring-teal-900/10",
+              "left-[82%] top-1/2 w-[18%] bg-lime-300 text-teal-950",
+            ][i]
+          }
+          style={{ aspectRatio: 1 }}
+        >
+          <Icon className="size-1/2" strokeWidth={1.8} />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-7">
+        <span className="flex items-center gap-2 text-xl font-bold tracking-tight">
+          <Bot className="size-9 rounded-xl bg-teal-950 p-1.5 text-lime-300" />
+          WorkBot
+        </span>
+        <Link
+          href="/settings"
+          className="flex items-center gap-2 text-sm font-medium hover:underline"
+        >
+          <Settings size={16} />
+          Settings
+        </Link>
+      </header>
+      <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-12 md:grid-cols-2 md:pb-24">
+        <div>
+          <h1 className="text-[clamp(2.6rem,5vw,4.6rem)] leading-[1.04] font-semibold tracking-[-0.06em] text-teal-950">
+            From request
+            <br />
+            to <span className="text-teal-700">done.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-600">
+            WorkBot turns incoming requests into workflows that route tasks,
+            collect approvals, and keep your team updated.
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/settings"
+              className={buttonVariants({
+                className: "h-11 bg-teal-950 px-4 text-white hover:bg-teal-800",
+              })}
+            >
+              Open settings <ArrowRight />
+            </Link>
+            <a
+              href="/api/health"
+              className={buttonVariants({
+                variant: "outline",
+                className: "h-11 px-4",
+              })}
+            >
+              <Activity />
+              Health check
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <Workflow />
       </main>
-    </div>
+    </>
   );
 }
