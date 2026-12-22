@@ -14,7 +14,7 @@ function Workflow() {
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto aspect-[5/4] w-full max-w-[500px] rounded-[36px] bg-[#e1f4ec] bg-[radial-gradient(#a8d7c6_1px,transparent_1px)] bg-w-[16px_16px]"
+      className="relative mx-auto aspect-[5/4] w-full max-w-[500px] rounded-[36px] bg-[#e1f4ec] bg-[radial-gradient(#a8d7c6_1px,transparent_1px)] bg-size-[16px_16px]"
     >
       <svg
         viewBox="0 0 500 400"
