@@ -13,7 +13,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <footer className="mx-auto flex w-full max-w-6xl items-center justify-between border-t px-6 py-6 text-sm text-slate-600">
+          <span>WorkBot</span>
+          <a className="hover:underline" href="/api/health">
+            System health
+          </a>
+        </footer>
+      </body>
     </html>
   );
 }
