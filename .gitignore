@@ -10,3 +10,9 @@ coverage/
 *.log
 .vercel/
 .turbo/
+
+out/
+*.tsbuildinfo
+next-env.d.ts
+*.pem
+.claude/settings.local.json
