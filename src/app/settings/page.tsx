@@ -4,6 +4,8 @@ import { config } from "@/lib/config";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
+export const metadata = { title: "Settings" };
+
 export default function SettingsPage() {
   const { environment, commit } = config;
   return (
