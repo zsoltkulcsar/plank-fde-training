@@ -28,3 +28,18 @@ Every verified day appears on your public profile at
 `joinplank.com/fde/<your-github-login>`, with what you shipped and the skills
 it added. The repository description links to it; add the same link as the
 repository's website so it shows under the name.
+
+## Local development
+
+Use Node.js 24 and Corepack with the pnpm version in package.json.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [WorkBot](http://localhost:3000). No local credentials are required.
+Run `pnpm format` to apply Prettier and `pnpm check` to run the same lint,
+format, type and build checks as GitHub Actions. Run `pnpm start` to serve the build.
+
+In PowerShell, run `wt -d . claude ";" split-pane -V -d .` for a Claude pane next to a shell. Use `cursor .` for the editor.
